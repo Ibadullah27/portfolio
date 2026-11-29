@@ -22,3 +22,9 @@
 .hero-antigravity { position:absolute; inset:0; z-index:-1; pointer-events:none; }
 /* Hide the old wireframe shape while the particles are showing */
 body:has(.hero-antigravity) #canvas-3d-container { display:none; }
+
+/* Work experience profile links (LeetCode, Upwork) */
+.job-links { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.1rem; }
+.job-link { display:inline-flex; align-items:center; gap:.45rem; padding:.4rem .85rem; border-radius:var(--radius-full); border:1px solid var(--border-medium); color:var(--accent-secondary); font-size:.85rem; font-weight:600; text-decoration:none; transition:border-color .25s ease-out, background .25s ease-out; }
+.job-link:hover { border-color:var(--accent-secondary); background:rgba(34,197,94,.08); }
+

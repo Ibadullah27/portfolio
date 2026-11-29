@@ -78,38 +78,104 @@ const FALLBACK_RESUME = {
       "website": "https://gutech.edu.pk",
       "startDate": "2026-01",
       "endDate": "Present",
-      "summary": "Leading academic group projects and focusing on advanced software engineering principles.",
+      "summary": "Leading academic group projects and applying software engineering principles.",
       "highlights": [
-        "Collaborated on system design for local community projects.",
-        "Maintained high academic standing in core CS modules."
+        "Lead academic group projects, planning tasks, coordinating teammates and applying software engineering principles.",
+        "Collaborated on system design for local community projects such as WayMed for Civil Hospital Karachi.",
+        "Practice data structures and algorithms problems on LeetCode."
+      ],
+      "links": [
+        {
+          "label": "LeetCode Profile",
+          "url": "https://leetcode.com/u/Ibadullah27/",
+          "icon": "fa-solid fa-code"
+        }
       ]
     },
     {
       "company": "Freelance",
       "position": "Junior Developer",
+      "website": "https://www.upwork.com/freelancers/~01f310079d1037c276",
       "startDate": "2024-07",
       "endDate": "2025-12",
-      "summary": "Assisted in small-scale Python automation scripts and local business landing pages.",
+      "summary": "Remote freelance work on Python automation and landing pages for local business clients.",
       "highlights": [
-        "Developed automated data entry tools using Python.",
-        "Designed responsive layouts for local clients."
+        "Developed automated data entry tools in Python to reduce manual work for clients.",
+        "Designed responsive landing pages and layouts for local business clients."
+      ],
+      "links": [
+        {
+          "label": "Upwork Profile",
+          "url": "https://www.upwork.com/freelancers/~01f310079d1037c276",
+          "icon": "fa-brands fa-upwork"
+        }
       ]
     }
   ],
   "projects": [
     {
-      "name": "Personal Portfolio",
-      "description": "A modern, premium portfolio website built with Vanilla JS, HTML, and CSS, dynamically populated from a JSON resume schema.",
-      "highlights": ["Dynamic JSON Parsing", "Glassmorphism UI", "Intersection Observer Animations"],
-      "keywords": ["JavaScript", "CSS3", "HTML5"],
-      "url": "#"
+      "name": "GuDesk – Classroom Management System",
+      "description": "Full-stack web app for one institution with separate admin, teacher and student dashboards covering courses, enrollment, assignments, timed quizzes, grading, announcements, classroom chat and complaints. Layered Express REST API on Supabase PostgreSQL with row-level security, so each role only sees its own data. Deployed on Vercel with automatic deploys from GitHub.",
+      "highlights": [
+        "Layered REST API",
+        "Zod, Helmet & Rate Limiting",
+        "Row-Level Security",
+        "Real-time Chat & Notifications",
+        "CSV Account Import"
+      ],
+      "keywords": [
+        "React",
+        "Node.js",
+        "Express",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "url": "https://gudesk-api.vercel.app/"
     },
     {
-      "name": "Inventory Management System",
-      "description": "A C++ based console application implementing OOP principles for managing local shop inventories.",
-      "highlights": ["File I/O", "Class Inheritance", "Data Persistence"],
-      "keywords": ["C++", "OOP"],
-      "url": "#"
+      "name": "Bazzar Hub – Multi-Shop Online Ordering Platform",
+      "description": "Online storefront that brings several local shops (barbecue, burgers and groceries) under one easy checkout. Customers browse menus, choose options, pick pickup or delivery and track orders by number, while each shop owner gets a private dashboard to manage menu, prices, orders, coupons, staff and brand colours.",
+      "highlights": [
+        "Multi-Shop Checkout",
+        "Order Tracking",
+        "Live Hours, Fees & Offers",
+        "Private Owner Dashboards"
+      ],
+      "keywords": [
+        "Next.js",
+        "React",
+        "Vercel"
+      ],
+      "url": "https://storefront-phi-ten.vercel.app/"
+    },
+    {
+      "name": "WayMed – Patient Guidance Network",
+      "description": "Four-person design thinking project helping first-time patients at Civil Hospital Karachi reach the right department. Patients scan a QR code, choose Urdu, Sindhi or English, get a token slip and follow step-by-step directions with turn alerts and an Emergency button. No camera, account or personal data needed.",
+      "highlights": [
+        "QR Code Entry",
+        "Urdu, Sindhi & English",
+        "Step-by-Step Directions",
+        "6 Interviews, 5 Problem Themes"
+      ],
+      "keywords": [
+        "Web App",
+        "Design Thinking"
+      ],
+      "url": "https://waymed-nvfl.vercel.app"
+    },
+    {
+      "name": "MindPulse CS – Student Wellbeing App",
+      "description": "Private wellbeing companion for GUTECH CS students, built for a Design Thinking midterm project. Designed for safety: no personal data collected, no faculty or parent dashboards, and no lockouts or public leaderboards.",
+      "highlights": [
+        "Focus Guard Pomodoro Timer",
+        "Anonymous Vent Space",
+        "One-Tap Campus Counseling"
+      ],
+      "keywords": [
+        "Web App",
+        "Design Thinking"
+      ],
+      "url": "https://mind-pulse-production.up.railway.app/"
     }
   ],
   "education": [
@@ -413,6 +479,14 @@ function renderWork(workList) {
       </li>
     `).join('');
 
+    const linksHtml = (job.links || []).map(link => `
+      <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer" class="job-link">
+        <i class="${escapeHTML(link.icon || 'fa-solid fa-link')}"></i>
+        <span>${escapeHTML(link.label)}</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+      </a>
+    `).join('');
+
     item.innerHTML = `
       <div class="timeline-marker"></div>
       <div class="timeline-card">
@@ -425,6 +499,7 @@ function renderWork(workList) {
         </div>
         <p class="job-summary">${escapeHTML(job.summary || '')}</p>
         ${highlightsHtml ? `<ul class="job-highlights">${highlightsHtml}</ul>` : ''}
+        ${linksHtml ? `<div class="job-links">${linksHtml}</div>` : ''}
       </div>
     `;
 
@@ -486,9 +561,13 @@ function renderProjects(projectsList) {
         </div>
 
         <div class="project-links">
-          <a href="${proj.url || '#'}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">
+          <a href="${escapeHTML(proj.url || '#')}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">
             <span>View Project</span>
             <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="/resume" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+            <span>Resume</span>
+            <i class="fa-solid fa-file-lines"></i>
           </a>
         </div>
       </div>
