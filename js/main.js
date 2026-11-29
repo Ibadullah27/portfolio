@@ -130,7 +130,9 @@ const FALLBACK_RESUME = {
         "Supabase",
         "PostgreSQL"
       ],
-      "url": "https://gudesk-api.vercel.app/"
+      "url": "https://gudesk-api.vercel.app/",
+      "image": "/projects/gudesk.png",
+      "imageAlt": "GuDesk screenshot"
     },
     {
       "name": "Bazzar Hub – Multi-Shop Online Ordering Platform",
@@ -146,7 +148,10 @@ const FALLBACK_RESUME = {
         "React",
         "Vercel"
       ],
-      "url": "https://storefront-phi-ten.vercel.app/"
+      "url": "https://storefront-phi-ten.vercel.app/",
+      "image": "/projects/bazzar-hub.png",
+      "imageAlt": "Bazzar Hub logo",
+      "imageFit": "contain"
     },
     {
       "name": "WayMed – Patient Guidance Network",
@@ -161,7 +166,9 @@ const FALLBACK_RESUME = {
         "Web App",
         "Design Thinking"
       ],
-      "url": "https://waymed-nvfl.vercel.app"
+      "url": "https://waymed-nvfl.vercel.app",
+      "image": "/projects/waymed.png",
+      "imageAlt": "WayMed screenshot"
     },
     {
       "name": "MindPulse CS – Student Wellbeing App",
@@ -175,7 +182,9 @@ const FALLBACK_RESUME = {
         "Web App",
         "Design Thinking"
       ],
-      "url": "https://mind-pulse-production.up.railway.app/"
+      "url": "https://mind-pulse-production.up.railway.app/",
+      "image": "/projects/mindpulse.png",
+      "imageAlt": "MindPulse CS screenshot"
     }
   ],
   "education": [
@@ -539,9 +548,11 @@ function renderProjects(projectsList) {
     `).join('');
 
     card.innerHTML = `
-      <div class="project-banner">
+      <div class="project-banner${proj.image ? ' has-image' : ''}">
         <div class="project-banner-pattern"></div>
-        <i class="${icon} project-icon-large"></i>
+        ${proj.image
+          ? `<img src="${escapeHTML(proj.image)}" alt="${escapeHTML(proj.imageAlt || proj.name)}" class="project-banner-img${proj.imageFit === 'contain' ? ' is-logo' : ''}" loading="lazy">`
+          : `<i class="${icon} project-icon-large"></i>`}
       </div>
       <div class="project-content">
         <h3 class="project-title">${escapeHTML(proj.name)}</h3>
@@ -564,12 +575,7 @@ function renderProjects(projectsList) {
           <a href="${escapeHTML(proj.url || '#')}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">
             <span>View Project</span>
             <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="/resume" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-            <span>Resume</span>
-            <i class="fa-solid fa-file-lines"></i>
-          </a>
-        </div>
+          </a>        </div>
       </div>
     `;
 

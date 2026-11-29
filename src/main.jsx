@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import parse from 'html-react-parser';
 import './firebase-client';
 import HeroAntigravity from './HeroAntigravity';
-import Resume from './Resume';
 import legacyMarkup from './legacy-markup.html?raw';
 import './app.css';
 import '../css/style.css';
@@ -35,6 +34,6 @@ function Admin() {
   return <main className="app-page"><header className="app-top"><a href="/" className="brand-badge">IBA</a><nav><a href="/">Portfolio</a><a href="/blog">View blog</a></nav></header><section className="app-content admin-content"><p className="section-tag">Private area</p><h1 className="section-title">Blog Admin</h1>{message && <p className="form-message">{message}</p>}{!loggedIn ? <form onSubmit={login} className="admin-panel narrow"><label>Admin password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="btn btn-primary">Sign in</button></form> : <><form onSubmit={save} className="admin-panel"><h2>Write a post</h2><label>Title<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required maxLength="120"/></label><label>Excerpt<input value={form.excerpt} onChange={e=>setForm({...form,excerpt:e.target.value})} required maxLength="240"/></label><label>Article<textarea rows="10" value={form.content} onChange={e=>setForm({...form,content:e.target.value})} required/></label><label>Cover image <input type="file" accept="image/*" onChange={e=>e.target.files?.[0] && upload(e.target.files[0])}/></label>{form.cover && <img className="cover-preview" src={form.cover} alt="Cover preview"/>}<label className="check-row"><input type="checkbox" checked={form.published} onChange={e=>setForm({...form,published:e.target.checked})}/> Publish immediately</label><button className="btn btn-primary">Save post</button></form><div className="admin-panel"><h2>Posts</h2>{posts.map(post=><div className="admin-post" key={post.id}><span>{post.title} · {post.published ? 'Published' : 'Draft'}</span><button onClick={()=>remove(post.id)}>Delete</button></div>)}</div><button className="text-button" onClick={async()=>{await fetch('/api/auth/logout',{method:'POST'});setLoggedIn(false)}}>Sign out</button></>}</section></main>;
 }
 
-function App() { const path = location.pathname; return path.startsWith('/admin') ? <Admin/> : path.startsWith('/blog') ? <Blog/> : path.startsWith('/resume') ? <Resume/> : <Portfolio/>; }
+function App() { const path = location.pathname; return path.startsWith('/admin') ? <Admin/> : path.startsWith('/blog') ? <Blog/> : <Portfolio/>; }
 
 createRoot(document.getElementById('root')).render(<App/>);
