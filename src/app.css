@@ -16,3 +16,9 @@
 .admin-post button,.text-button { color:var(--accent-tertiary); background:none; border:0; cursor:pointer; font:inherit; }
 .form-message { color:var(--accent-tertiary); margin:18px 0; }
 @media(max-width:600px) { .app-content{padding:48px 18px}.app-top{padding:0 18px}.post-grid{grid-template-columns:1fr} }
+
+/* Antigravity particle background in the hero */
+#hero { position:relative; isolation:isolate; }
+.hero-antigravity { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+/* Hide the old wireframe shape while the particles are showing */
+body:has(.hero-antigravity) #canvas-3d-container { display:none; }

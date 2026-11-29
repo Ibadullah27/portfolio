@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import parse from 'html-react-parser';
 import './firebase-client';
+import HeroAntigravity from './HeroAntigravity';
 import legacyMarkup from './legacy-markup.html?raw';
 import './app.css';
 import '../css/style.css';
@@ -10,7 +11,7 @@ function Portfolio() {
   const markup = legacyMarkup
     .replace('href="#contact" class="nav-link">Contact</a>', 'href="#contact" class="nav-link">Contact</a><a href="/blog" class="nav-link">Blog</a>');
   useEffect(() => { import('../js/main.js').then(({ initLegacyPortfolio }) => initLegacyPortfolio()); }, []);
-  return <>{parse(markup)}</>;
+  return <>{parse(markup)}<HeroAntigravity/></>;
 }
 
 function Blog() {
